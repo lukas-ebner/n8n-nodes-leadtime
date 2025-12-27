@@ -1,0 +1,69 @@
+{
+  "name": "n8n-nodes-leadtime",
+  "version": "0.1.0",
+  "description": "n8n community node for the Leadtime ERP Public API - Project management, time tracking, billing, and more for digital service companies",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "leadtime",
+    "erp",
+    "project-management",
+    "time-tracking",
+    "billing",
+    "invoicing",
+    "workflow-automation",
+    "crm"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/LukasEbner/n8n-nodes-leadtime#readme",
+  "author": {
+    "name": "Lukas Ebner",
+    "email": "lukas@leadtime.de"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LukasEbner/n8n-nodes-leadtime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LukasEbner/n8n-nodes-leadtime/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "npm@10.8.1",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "format": "prettier credentials nodes --write",
+    "lint": "eslint credentials/**/*.ts nodes/**/*.ts",
+    "lintfix": "eslint credentials/**/*.ts nodes/**/*.ts --fix",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/LeadtimeApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Leadtime/Leadtime.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^7.15.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.1",
+    "n8n-workflow": "^1.64.0",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  },
+  "dependencies": {}
+}
